@@ -8,7 +8,7 @@
      • Offline fallbacks for 404 / 403 / 500 / offline routes.
    ============================================================ */
 
-const VERSION = 'v4.0.0';
+const VERSION = 'v4.1.0';
 const SHELL_CACHE   = `speedshell-${VERSION}`;
 const RUNTIME_CACHE = `speedruntime-${VERSION}`;
 const CDN_CACHE     = `speedcdn-${VERSION}`;

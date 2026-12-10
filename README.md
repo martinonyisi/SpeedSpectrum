@@ -306,7 +306,13 @@ Export Not Working
 
 📝 Version History
 
-Version 4.0 (Current)
+Version 4.1 (Current)
+
+· Download fix — the download test now runs 4 parallel streams of large files (Cloudflare's speed-test endpoint, large jsDelivr files as fallback) over a ~10 s window instead of 3 small files one at a time, so high-latency links are no longer capped around 1–2 Mbps by TCP slow-start; the rate is measured after a 1 s warmup and the test stops early once 50 MB is aggregated
+· Honest numbers — removed the latency-factor division that deflated non-Nigerian results by up to 3.2× and the 0.5 Mbps floor; a test with too little data now shows "—" instead of a made-up number (same for upload, which had the same factor and a 0.3 floor)
+· How-to-use copy updated — the country picker is now honestly described as a label for your result, not a simulation
+
+Version 4.0
 
 · Full UI redesign — new spectrum-gauge hero: your speed sweeps through the spectrum as it rises, on a 0–1000 Mbps log scale, with a prominent live speed graph during tests
 · Upload fix — upload now tries Cloudflare's dedicated speed-test endpoint first (speed.cloudflare.com/__up), then httpbin.org as fallback, each with a 10s timeout; if every endpoint fails it honestly shows "—" instead of hanging

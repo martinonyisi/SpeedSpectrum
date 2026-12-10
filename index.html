@@ -87,7 +87,7 @@
 
     <style>
         /* ============================================================ */
-        /* SPEED SPECTRUM v4.0 — DESIGN TOKENS                          */
+        /* SPEED SPECTRUM v4.1 — DESIGN TOKENS                          */
         /* Dark-first. Worst text pair 4.94:1 (light) / 7.16:1 (dark)  */
         /* — all body text passes WCAG AA (≥4.5:1).                     */
         /* ============================================================ */
@@ -885,7 +885,7 @@
             <a class="brand" href="/">
                 <img src="Speed.png" alt="SpeedSpectrum logo" width="36" height="36">
                 <span class="wordmark">SpeedSpectrum</span>
-                <span class="version-pill">v4.0</span>
+                <span class="version-pill">v4.1</span>
             </a>
             <div class="header-actions">
                 <a class="btn-glass btn-malt" href="https://buymeamalt.com/@martony" target="_blank" rel="noopener noreferrer" title="Support SpeedSpectrum">
@@ -1182,7 +1182,7 @@
             </div>
             <div class="footer-meta">
                 <span><i class="fas fa-flag"></i> <span id="countryDisplay">🇳🇬 Nigeria</span></span>
-                <span>SpeedSpectrum v4.0</span>
+                <span>SpeedSpectrum v4.1</span>
                 <span>© 2026 Tech With Martony</span>
             </div>
         </footer>
@@ -1222,7 +1222,7 @@
                 </span>
             </div>
 
-            <div class="version">Version 4.0 · Spectrum gauge · Live graph · PWA + splash · YourIP link</div>
+            <div class="version">Version 4.1 · Parallel download · Spectrum gauge · Live graph · PWA + splash · YourIP link</div>
             <div class="social-links">
                 <a href="https://github.com/martinonyisi" title="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://x.com/martony_zinx?s=21" title="Twitter"><i class="fab fa-twitter"></i></a>
@@ -1247,26 +1247,17 @@
             <h3><i class="fas fa-play-circle"></i> Getting Started</h3>
             <p>SpeedSpectrum Pro automatically runs a speed test when you open the page. Watch the spectrum gauge sweep as your speed rises, and your live download and upload speeds update in real-time on the graph.</p>
             <h3><i class="fas fa-globe-africa"></i> Country Selection</h3>
-            <p>Use the dropdown to test your connection to different regions:</p>
+            <p>Pick the region your result is labelled with. The download and upload tests always measure your real connection to the test servers — picking a country never changes the servers or adjusts the number.</p>
             <ul>
-                <li><strong>🇳🇬 Nigeria</strong> — ACCURATE: Tests your real local speed to Nigerian CDN servers</li>
-                <li><strong>🌍 Auto</strong> — Uses the closest available server</li>
-                <li><strong>🇺🇸 USA / 🇬🇧 UK / etc.</strong> — SIMULATED: Shows approximate performance to that region</li>
+                <li><strong>🇳🇬 Nigeria</strong> — Default. Your home region, and the most relevant label for most users.</li>
+                <li><strong>🌍 Auto</strong> — Labels the result with your closest region.</li>
+                <li><strong>🇺🇸 USA / 🇬🇧 UK / etc.</strong> — Just a label for your result and history; the speed shown is still your real measured speed.</li>
             </ul>
             <div class="note-box">
-                <strong>💡 Important:</strong> The tool does NOT connect to actual servers in other countries. Instead, it applies realistic <strong>latency factors</strong> to simulate international performance.
+                <strong>💡 Important:</strong> Ping is measured live to the test servers on every run, whichever country you pick. To see which CDN responds quickest from your connection, use the <strong>Fastest Server</strong> picker — it pings several real CDN servers and shows the fastest.
             </div>
             <h3><i class="fas fa-chart-line"></i> Understanding the Results</h3>
-            <table class="country-table">
-                <thead><tr><th>Country</th><th>Simulated Ping</th><th>Speed Impact</th><th>Accuracy</th></tr></thead>
-                <tbody>
-                    <tr><td>🇳🇬 Nigeria</td><td>15-40ms</td><td>Full speed</td><td>✅ Accurate</td></tr>
-                    <tr><td>🇿🇦 South Africa</td><td>60-100ms</td><td>~15% slower</td><td>⚠️ Simulated</td></tr>
-                    <tr><td>🇬🇧 United Kingdom</td><td>80-120ms</td><td>~25% slower</td><td>⚠️ Simulated</td></tr>
-                    <tr><td>🇺🇸 United States</td><td>150-250ms</td><td>~35% slower</td><td>⚠️ Simulated</td></tr>
-                    <tr><td>🇯🇵 Japan</td><td>200-300ms</td><td>~40% slower</td><td>⚠️ Simulated</td></tr>
-                </tbody>
-            </table>
+            <p>Every number on the page comes from a live measurement: download and upload from real multi-stream transfers, ping and jitter from real probes, packet loss from failed probes. If a test cannot reach its servers, it shows "—" instead of guessing.</p>
             <h3><i class="fas fa-magic"></i> Features Explained</h3>
             <ul>
                 <li><strong>Spectrum Gauge</strong> — Your speed sweeps through the spectrum as it rises, on a 0–1000 Mbps log scale</li>
@@ -1340,7 +1331,7 @@
 
     <script>
         // ============================================================
-        // SPEED SPECTRUM v4.0 — ENGINE + IP DETECTION + THEME + HISTORY
+        // SPEED SPECTRUM v4.1 — ENGINE + IP DETECTION + THEME + HISTORY
         // ============================================================
 
         const downloadDisplay = document.getElementById('downloadDisplay');
@@ -1525,11 +1516,6 @@
             'BR': { label: '🇧🇷 Brazil', server: 'BR', flag: '🇧🇷' },
             'IN': { label: '🇮🇳 India', server: 'IN', flag: '🇮🇳' },
             'ZA': { label: '🇿🇦 South Africa', server: 'ZA', flag: '🇿🇦' }
-        };
-
-        const latencyFactors = {
-            'NG': 1.0, 'auto': 1.0, 'ZA': 1.5, 'GB': 2.0, 'DE': 2.0, 'FR': 2.0,
-            'US': 2.5, 'CA': 2.5, 'BR': 2.8, 'IN': 2.8, 'SG': 2.9, 'JP': 3.0, 'AU': 3.2
         };
 
         const DOWNLOAD_FILES = [
@@ -2213,54 +2199,127 @@
             }
         }
 
+        /* Download, v4.1: 4 parallel streams of large files over a ~10 s window.
+           The old method downloaded 3 small files one at a time, so on a
+           high-latency link most of the test ran in TCP slow-start and capped
+           around 1–2 Mbps. Parallel large streams saturate the link properly.
+           Cloudflare's dedicated speed-test download endpoint first
+           (__down supports arbitrary sizes and CORS); the large jsDelivr
+           files are fallback streams if Cloudflare fails. The rate is
+           computed from aggregate bytes after a 1 s warmup, so slow-start
+           does not drag the number down. Stops early once 50 MB is
+           aggregated. Returns null on insufficient data — the UI shows
+           "—" honestly. No latency factor, no floor: the number is the
+           measured speed. */
+        const DOWNLOAD_STREAMS = 4;
+        const DOWNLOAD_WINDOW_MS = 10000;
+        const DOWNLOAD_WARMUP_MS = 1000;
+        const DOWNLOAD_BYTE_TARGET = 50 * 1000 * 1000;
+        const DOWNLOAD_URL = 'https://speed.cloudflare.com/__down?bytes=25000000';
+
         async function measureDownload() {
-            let totalBytes = 0;
-            let startTime = performance.now();
-            let currentSpeed = 0;
-            let fileIndex = 0;
+            const state = { bytes: 0, running: true, warmupBytes: 0, warmupAt: 0 };
+            const controller = new AbortController();
+            const safetyTimer = setTimeout(() => {
+                state.running = false;
+                try { controller.abort(); } catch (e) {}
+            }, DOWNLOAD_WINDOW_MS + 5000);
 
-            try {
-                while (fileIndex < 3 && fileIndex < DOWNLOAD_FILES.length) {
-                    const url = DOWNLOAD_FILES[fileIndex] + '?t=' + Date.now() + '_' + fileIndex;
-                    const response = await fetch(url, { cache: 'no-store', mode: 'cors' });
-                    if (!response.ok) { fileIndex++; continue; }
-
-                    const reader = response.body.getReader();
-                    while (true) {
-                        const { done, value } = await reader.read();
-                        if (done) break;
-                        totalBytes += value.length;
-                        const elapsed = (performance.now() - startTime) / 1000;
-                        if (elapsed > 0.1 && totalBytes > 100000) {
-                            currentSpeed = (totalBytes / elapsed) * 8 / 1000000;
-                            downloadDisplay.innerHTML = `${formatMbps(currentSpeed)} <span class="unit">Mbps</span>`;
-                            downloadSub.textContent = `↓ ${formatMbps(currentSpeed)} Mbps`;
-                            setGauge(currentSpeed, 'Download');
-                            const nowMs = performance.now();
-                            if (nowMs - lastLiveSampleAt > 300) {
-                                lastLiveSampleAt = nowMs;
-                                pushLiveSample(currentSpeed, null);
+            async function downloadStream() {
+                let fileIndex = 0;
+                let useFallback = false;
+                try {
+                    while (state.running) {
+                        const url = useFallback
+                            ? DOWNLOAD_FILES[fileIndex % DOWNLOAD_FILES.length] + '?t=' + Date.now() + '_' + fileIndex
+                            : DOWNLOAD_URL + '&t=' + Date.now() + '_' + fileIndex;
+                        fileIndex++;
+                        let response;
+                        try {
+                            response = await fetch(url, { cache: 'no-store', mode: 'cors', signal: controller.signal });
+                        } catch (error) {
+                            if (!useFallback) { useFallback = true; continue; }
+                            return;
+                        }
+                        if (!response.ok) {
+                            if (!useFallback) { useFallback = true; continue; }
+                            return;
+                        }
+                        try {
+                            const reader = response.body.getReader();
+                            while (state.running) {
+                                const { done, value } = await reader.read();
+                                if (done) break;
+                                state.bytes += value.length;
+                                if (state.bytes >= DOWNLOAD_BYTE_TARGET) state.running = false;
                             }
+                        } catch (error) {
+                            return;
                         }
                     }
-                    fileIndex++;
-                    if (fileIndex < 3) await new Promise(r => setTimeout(r, 200));
+                } catch (error) {
+                    return;
                 }
-                const totalTime = (performance.now() - startTime) / 1000;
-                if (totalTime < 0.1 || totalBytes < 100000) throw new Error('insufficient data');
-                const mbps = (totalBytes / totalTime) * 8 / 1000000;
-                const factor = latencyFactors[countrySelect.value] || 1.0;
-                return Math.max(0.5, mbps / factor);
+            }
+
+            const liveTimer = setInterval(() => {
+                if (!state.running || !state.warmupAt) return;
+                const elapsed = (performance.now() - state.warmupAt) / 1000;
+                if (elapsed <= 0) return;
+                const currentSpeed = ((state.bytes - state.warmupBytes) / elapsed) * 8 / 1000000;
+                downloadDisplay.innerHTML = `${formatMbps(currentSpeed)} <span class="unit">Mbps</span>`;
+                downloadSub.textContent = `↓ ${formatMbps(currentSpeed)} Mbps`;
+                setGauge(currentSpeed, 'Download');
+                const nowMs = performance.now();
+                if (nowMs - lastLiveSampleAt > 300) {
+                    lastLiveSampleAt = nowMs;
+                    pushLiveSample(currentSpeed, null);
+                }
+            }, 300);
+
+            try {
+                const workers = Array.from({ length: DOWNLOAD_STREAMS }, () => downloadStream());
+                const warmupDone = new Promise((resolve) => setTimeout(() => {
+                    state.warmupBytes = state.bytes;
+                    state.warmupAt = performance.now();
+                    resolve();
+                }, DOWNLOAD_WARMUP_MS));
+                const windowDone = new Promise((resolve) => setTimeout(() => {
+                    state.running = false;
+                    try { controller.abort(); } catch (e) {}
+                    resolve();
+                }, DOWNLOAD_WINDOW_MS));
+
+                await warmupDone;
+                const endTime = await Promise.race([
+                    Promise.all(workers).then(() => performance.now()),
+                    windowDone.then(() => performance.now())
+                ]);
+                try { controller.abort(); } catch (e) {}
+                await Promise.allSettled(workers);
+
+                const measuredBytes = state.bytes - state.warmupBytes;
+                const elapsed = (endTime - state.warmupAt) / 1000;
+                if (!state.warmupAt || measuredBytes < 100000 || elapsed < 0.5) {
+                    throw new Error('insufficient data');
+                }
+                return (measuredBytes / elapsed) * 8 / 1000000;
             } catch (error) {
                 console.warn('Download measurement failed:', error);
                 return null;
+            } finally {
+                clearInterval(liveTimer);
+                clearTimeout(safetyTimer);
+                state.running = false;
+                try { controller.abort(); } catch (e) {}
             }
         }
 
-        /* Upload, v4.0: try endpoints in order, 10s timeout each.
+        /* Upload, v4.1: try endpoints in order, 10s timeout each.
            Cloudflare's dedicated speed-test upload endpoint first,
            httpbin.org as fallback. If every endpoint fails, return
-           null — the UI shows "—" honestly, never an invented number. */
+           null — the UI shows "—" honestly, never an invented number.
+           No latency factor, no floor: the number is the measured speed. */
         const UPLOAD_ENDPOINTS = [
             'https://speed.cloudflare.com/__up',
             'https://httpbin.org/post'
@@ -2297,8 +2356,7 @@
                     }
                 }
                 if (mbps === null) return null;
-                const factor = latencyFactors[countrySelect.value] || 1.0;
-                return Math.max(0.3, mbps / factor);
+                return mbps;
             } catch (error) {
                 console.warn('Upload measurement failed:', error);
                 return null;
