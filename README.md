@@ -306,7 +306,18 @@ Export Not Working
 
 📝 Version History
 
-Version 3.3 (Current)
+Version 3.4 (Current)
+
+· Shareable result card — copy or share your latest test result as text
+· "What your speed can do" — honest verdicts on 4K streaming, HD streaming, Zoom calls, gaming and music, from your measured speed
+· Download-time calculator — presets and custom sizes, recomputed after every test
+· History stats — best, average and worst download/upload, lowest ping and total tests
+· Fastest server picker — pings real CDN servers live and highlights the fastest
+· iOS 26 Liquid Glass UI — frosted glass throughout, pointer-tracked specular light, springy press feedback, reduced-motion and reduced-transparency support, improved text contrast in both themes
+· History now persists across reloads — your last 50 tests are saved in the browser and the stats, result card and calculator restore with them
+· Honest failures — a test that can't reach its servers now reports the failure instead of showing an estimated number; packet loss is measured from real probes
+
+Version 3.3
 
 · Added comprehensive "How to Use" guide
 · Improved accuracy with larger test files
