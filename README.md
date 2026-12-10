@@ -306,7 +306,17 @@ Export Not Working
 
 📝 Version History
 
-Version 3.4 (Current)
+Version 4.0 (Current)
+
+· Full UI redesign — new spectrum-gauge hero: your speed sweeps through the spectrum as it rises, on a 0–1000 Mbps log scale, with a prominent live speed graph during tests
+· Upload fix — upload now tries Cloudflare's dedicated speed-test endpoint first (speed.cloudflare.com/__up), then httpbin.org as fallback, each with a 10s timeout; if every endpoint fails it honestly shows "—" instead of hanging
+· Working PWA — real offline page, proper 192/512/maskable/Apple-touch icons generated from the logo (the old manifest pointed at a 100×100 image for 512×512), service worker precache lists only files that exist
+· Splash screen — logo + wordmark overlay that fades after load, capped at 2.5s, reduced-motion safe, can never stick
+· Buy me a malt — header button, card and footer link to buymeamalt.com/@martony
+· Also from Husli — YourIP card linking to yourip.husli.online (and YourIP links back here)
+· New layout throughout — sticky glass header, metric tiles, live graph, same share card, use cases, calculator, server picker, history and export, dark-first with light mode, all text WCAG AA in both themes
+
+Version 3.4
 
 · Shareable result card — copy or share your latest test result as text
 · "What your speed can do" — honest verdicts on 4K streaming, HD streaming, Zoom calls, gaming and music, from your measured speed

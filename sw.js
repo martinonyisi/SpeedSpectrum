@@ -8,21 +8,26 @@
      • Offline fallbacks for 404 / 403 / 500 / offline routes.
    ============================================================ */
 
-const VERSION = 'v3.4.0';
+const VERSION = 'v4.0.0';
 const SHELL_CACHE   = `speedshell-${VERSION}`;
 const RUNTIME_CACHE = `speedruntime-${VERSION}`;
 const CDN_CACHE     = `speedcdn-${VERSION}`;
 
-/* App shell — the minimum needed to render the UI offline. */
+/* App shell — the minimum needed to render the UI offline.
+   Every entry here is a file that actually exists in the repo. */
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/Speed.png',
   '/offline.html',
   '/404.html',
   '/403.html',
-  '/500.html'
+  '/500.html',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
+  '/Speed.png'
 ];
 
 /* CDN assets used by the app (Chart.js, Font Awesome, jsPDF). */
