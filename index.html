@@ -87,7 +87,7 @@
 
     <style>
         /* ============================================================ */
-        /* SPEED SPECTRUM v4.1 — DESIGN TOKENS                          */
+        /* SPEED SPECTRUM v4.2 — DESIGN TOKENS                          */
         /* Dark-first. Worst text pair 4.94:1 (light) / 7.16:1 (dark)  */
         /* — all body text passes WCAG AA (≥4.5:1).                     */
         /* ============================================================ */
@@ -406,6 +406,9 @@
         .du-chip.ul .du-label i { color: var(--ok); }
         .du-value { font-size: 1.9rem; font-weight: 700; color: var(--text); line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
         .du-sub { font-size: 0.7rem; color: var(--text-4); margin-top: 2px; }
+        .du-reason { font-size: 0.7rem; color: var(--text-3); margin-top: 4px; line-height: 1.4; }
+        .du-why { background: none; border: none; color: var(--accent); font-size: 0.7rem; font-weight: 700; cursor: pointer; padding: 3px 0 0; font-family: inherit; }
+        .du-why-details { font-size: 0.68rem; color: var(--text-4); margin-top: 4px; line-height: 1.55; text-align: left; }
 
         .action-row {
             display: flex; justify-content: center; align-items: center;
@@ -504,6 +507,7 @@
         .result-metric .rm-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-3); font-weight: 500; }
         .result-metric .rm-value { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
         .result-meta { font-size: 0.72rem; color: var(--text-3); text-align: center; margin-bottom: 0.9rem; }
+        .result-note { font-size: 0.75rem; color: var(--text-3); text-align: center; margin: -0.3rem 0 0.9rem; line-height: 1.5; }
 
         .usecase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
         .usecase-item {
@@ -885,7 +889,7 @@
             <a class="brand" href="/">
                 <img src="Speed.png" alt="SpeedSpectrum logo" width="36" height="36">
                 <span class="wordmark">SpeedSpectrum</span>
-                <span class="version-pill">v4.1</span>
+                <span class="version-pill">v4.2</span>
             </a>
             <div class="header-actions">
                 <a class="btn-glass btn-malt" href="https://buymeamalt.com/@martony" target="_blank" rel="noopener noreferrer" title="Support SpeedSpectrum">
@@ -952,6 +956,9 @@
                     <div class="du-label"><i class="fas fa-arrow-up"></i>Upload</div>
                     <div class="du-value" id="uploadDisplay">— <span class="unit">Mbps</span></div>
                     <div class="du-sub" id="uploadSub">—</div>
+                    <div class="du-reason" id="uploadReason" style="display:none;"></div>
+                    <button class="du-why" id="uploadWhyBtn" type="button" style="display:none;">Why? <i class="fas fa-chevron-down"></i></button>
+                    <div class="du-why-details" id="uploadWhyDetails" style="display:none;"></div>
                 </div>
             </div>
 
@@ -1031,6 +1038,7 @@
                     <div class="result-metric"><div class="rm-label">Tested at</div><div class="rm-value" id="resultTime" style="font-size:0.85rem;">—</div></div>
                 </div>
                 <div class="result-meta" id="resultMeta">—</div>
+                <div class="result-note" id="resultUploadNote" style="display:none;"></div>
                 <div class="btn-row" style="justify-content:center;">
                     <button class="btn-glass" id="copyResultBtn"><i class="fas fa-copy"></i> Copy result</button>
                     <button class="btn-glass btn-glass-primary" id="shareResultBtn"><i class="fas fa-share-nodes"></i> Share</button>
@@ -1182,7 +1190,7 @@
             </div>
             <div class="footer-meta">
                 <span><i class="fas fa-flag"></i> <span id="countryDisplay">🇳🇬 Nigeria</span></span>
-                <span>SpeedSpectrum v4.1</span>
+                <span>SpeedSpectrum v4.2</span>
                 <span>© 2026 Tech With Martony</span>
             </div>
         </footer>
@@ -1222,7 +1230,7 @@
                 </span>
             </div>
 
-            <div class="version">Version 4.1 · Parallel download · Spectrum gauge · Live graph · PWA + splash · YourIP link</div>
+            <div class="version">Version 4.2 · Parallel download & upload · Spectrum gauge · Live graph · PWA + splash · YourIP link</div>
             <div class="social-links">
                 <a href="https://github.com/martinonyisi" title="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://x.com/martony_zinx?s=21" title="Twitter"><i class="fab fa-twitter"></i></a>
@@ -1257,7 +1265,7 @@
                 <strong>💡 Important:</strong> Ping is measured live to the test servers on every run, whichever country you pick. To see which CDN responds quickest from your connection, use the <strong>Fastest Server</strong> picker — it pings several real CDN servers and shows the fastest.
             </div>
             <h3><i class="fas fa-chart-line"></i> Understanding the Results</h3>
-            <p>Every number on the page comes from a live measurement: download and upload from real multi-stream transfers, ping and jitter from real probes, packet loss from failed probes. If a test cannot reach its servers, it shows "—" instead of guessing.</p>
+            <p>Every number on the page comes from a live measurement: download and upload from real multi-stream transfers, ping and jitter from real probes, packet loss from failed probes. If a test cannot reach its servers, it shows "—" instead of guessing. When upload can't be measured, the tile says why in plain words, and the Why? link shows what each test server did.</p>
             <h3><i class="fas fa-magic"></i> Features Explained</h3>
             <ul>
                 <li><strong>Spectrum Gauge</strong> — Your speed sweeps through the spectrum as it rises, on a 0–1000 Mbps log scale</li>
@@ -1331,13 +1339,16 @@
 
     <script>
         // ============================================================
-        // SPEED SPECTRUM v4.1 — ENGINE + IP DETECTION + THEME + HISTORY
+        // SPEED SPECTRUM v4.2 — ENGINE + IP DETECTION + THEME + HISTORY
         // ============================================================
 
         const downloadDisplay = document.getElementById('downloadDisplay');
         const uploadDisplay = document.getElementById('uploadDisplay');
         const downloadSub = document.getElementById('downloadSub');
         const uploadSub = document.getElementById('uploadSub');
+        const uploadReason = document.getElementById('uploadReason');
+        const uploadWhyBtn = document.getElementById('uploadWhyBtn');
+        const uploadWhyDetails = document.getElementById('uploadWhyDetails');
         const pingValue = document.getElementById('pingValue');
         const jitterValue = document.getElementById('jitterValue');
         const packetLoss = document.getElementById('packetLoss');
@@ -1383,6 +1394,7 @@
         const resultServer = document.getElementById('resultServer');
         const resultTime = document.getElementById('resultTime');
         const resultMeta = document.getElementById('resultMeta');
+        const resultUploadNote = document.getElementById('resultUploadNote');
         const copyResultBtn = document.getElementById('copyResultBtn');
         const shareResultBtn = document.getElementById('shareResultBtn');
         const copyResultNote = document.getElementById('copyResultNote');
@@ -1634,13 +1646,14 @@
         }
 
         /* ---------------- History ---------------- */
-        function addHistory(dl, ul, ping, jitter, loss, server, country) {
+        function addHistory(dl, ul, ping, jitter, loss, server, country, uploadError, uploadAttempts) {
             const q = getQualityScore(dl, ul, ping, jitter);
             const entry = {
                 download: dl, upload: ul, ping, jitter, loss: (loss === null || loss === undefined) ? null : loss, score: q.score,
                 timestamp: new Date().toLocaleTimeString(),
                 date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
-                server: server || 'auto', country: country || 'auto', isLive: true
+                server: server || 'auto', country: country || 'auto', isLive: true,
+                uploadError: uploadError || null, uploadAttempts: uploadAttempts || null
             };
             history.push(entry);
             if (history.length > 50) history.shift();
@@ -1721,8 +1734,9 @@
                 'Ping: ' + (e.ping === null || e.ping === undefined ? '—' : Math.round(e.ping) + ' ms') + ' · Jitter: ' + (e.jitter === null || e.jitter === undefined ? '—' : Math.round(e.jitter) + ' ms') + ' · Packet loss: ' + (e.loss === null || e.loss === undefined || isNaN(e.loss) ? '—' : e.loss.toFixed(1) + '%'),
                 'Quality: ' + q.score + '% (' + q.label + ')',
                 'Server: ' + server + ' · ' + when,
+                ((e.upload === null || e.upload === undefined) && e.uploadError ? 'Upload note: ' + e.uploadError : null),
                 'Tested at speed.husli.online'
-            ].join('\n');
+            ].filter(Boolean).join('\n');
         }
         function updateResultCard(e) {
             if (!e) return;
@@ -1738,6 +1752,9 @@
             resultServer.textContent = countryMap[e.country]?.label || e.server || 'auto';
             resultTime.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
             resultMeta.textContent = 'Tested ' + (e.date || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + ' · SpeedSpectrum Pro · speed.husli.online';
+            const showNote = (e.upload === null || e.upload === undefined) && e.uploadError;
+            resultUploadNote.style.display = showNote ? 'block' : 'none';
+            resultUploadNote.textContent = showNote ? e.uploadError : '';
         }
         function showCopyNote() {
             copyResultNote.classList.add('show');
@@ -2315,52 +2332,195 @@
             }
         }
 
-        /* Upload, v4.1: try endpoints in order, 10s timeout each.
-           Cloudflare's dedicated speed-test upload endpoint first,
-           httpbin.org as fallback. If every endpoint fails, return
-           null — the UI shows "—" honestly, never an invented number.
-           No latency factor, no floor: the number is the measured speed. */
+        /* Upload, v4.2: 4 endpoints, 2 parallel streams per attempt, ~10 s window.
+           v4.1 had TWO independent reasons upload always read "—":
+           (1) crypto.getRandomValues() is capped at 65,536 bytes per call, so
+               the single 200 KB call threw QuotaExceededError in every browser
+               and the try/catch turned it into null before any network call
+               happened. Payloads are now filled in 64 KB chunks (randomBytes()).
+           (2) Both v4.1 endpoints fail from VPN/datacenter routes: Cloudflare
+               __up answers 403 (Cf-Mitigated: challenge) and httpbin is
+               unreachable from the user's Amsterdam exit. New order puts httpbin
+               first (fast, full CORS), then Cloudflare, httpbingo (<=512 KB) and
+               a Sharktech Amsterdam LibreSpeed server. 2 parallel streams
+               aggregate bytes over a ~10 s window after a 1 s warmup; the
+               payload grows when the link is fast and shrinks when it is slow.
+               Each endpoint gets 25 s; the whole test is capped at ~75 s.
+               Returns a structured { mbps, error, attempts } — the value is
+               null when the test could not measure, with a plain-words reason
+               attached. No latency factor, no floor, no invented numbers. */
         const UPLOAD_ENDPOINTS = [
-            'https://speed.cloudflare.com/__up',
-            'https://httpbin.org/post'
+            { name: 'httpbin',    url: 'https://httpbin.org/post',                          maxBytes: 1024 * 1024 },
+            { name: 'Cloudflare', url: 'https://speed.cloudflare.com/__up',                 maxBytes: 1024 * 1024 },
+            { name: 'httpbingo',  url: 'https://httpbingo.org/post',                        maxBytes: 512 * 1024 },
+            { name: 'Sharktech',  url: 'https://amsspeed.sharktech.net/backend/empty.php', maxBytes: 1024 * 1024 }
         ];
-        async function measureUploadOnce(url, payload) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 10000);
-            const startTime = performance.now();
-            try {
-                const response = await fetch(url, {
-                    method: 'POST', body: new Blob([payload]), cache: 'no-store',
-                    mode: 'cors', signal: controller.signal
-                });
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                const elapsed = (performance.now() - startTime) / 1000;
-                if (elapsed < 0.1) throw new Error('Upload too fast');
-                return (payload.length / elapsed) * 8 / 1000000;
-            } finally {
-                clearTimeout(timer);
+        const UPLOAD_STREAMS = 2;
+        const UPLOAD_WINDOW_MS = 10000;
+        const UPLOAD_WARMUP_MS = 1000;
+        const UPLOAD_TIMEOUT_MS = 25000;
+        const UPLOAD_OVERALL_CAP_MS = 75000;
+        const UPLOAD_PROBE_BYTES = 200 * 1024;
+        const UPLOAD_MIN_BYTES = 100000;
+
+        let lastUploadResult = null; // { mbps, error, attempts } — shown on the tile, card and Why? panel
+
+        function randomBytes(n) {
+            // getRandomValues() throws above 65,536 bytes per call (spec, all browsers).
+            const buf = new Uint8Array(n);
+            for (let off = 0; off < n; off += 65536) {
+                crypto.getRandomValues(buf.subarray(off, Math.min(n, off + 65536)));
+            }
+            return buf;
+        }
+        function classifyUploadError(err) {
+            if (err && err.name === 'AbortError') return 'timeout';
+            const msg = String((err && err.message) || err || '');
+            const m = /^HTTP (\d+)/.exec(msg);
+            if (m) return 'http-' + m[1];
+            return 'unreachable';
+        }
+        function summarizeUploadError(attempts) {
+            const outcomes = attempts.map(a => a.outcome);
+            if (outcomes.includes('http-403')) return 'Upload blocked — the test servers refused the connection. If you are on a VPN, try turning it off and retesting.';
+            if (outcomes.includes('timeout')) return 'Upload timed out — the connection is too slow to measure.';
+            if (outcomes.includes('http-500') || outcomes.includes('http-400')) return 'Upload servers returned an error — try again in a moment.';
+            if (outcomes.includes('unreachable')) return 'Upload servers unreachable from your network — check your connection and try again.';
+            if (outcomes.includes('insufficient')) return 'Upload too slow to measure reliably — try again.';
+            return 'Upload could not be measured — try again.';
+        }
+        function uploadAttemptText(attempts) {
+            return attempts.map(a => {
+                const label = a.name + ': ' + (
+                    a.outcome === 'ok' ? 'measured' :
+                    a.outcome === 'timeout' ? 'timed out' :
+                    a.outcome === 'http-403' ? 'blocked (403)' :
+                    a.outcome === 'http-500' ? 'server error (500)' :
+                    a.outcome === 'http-400' ? 'server error (400)' :
+                    a.outcome === 'unreachable' ? 'unreachable' :
+                    a.outcome === 'insufficient' ? 'too little data' :
+                    a.outcome === 'skipped' ? 'skipped' : a.outcome);
+                return label;
+            }).join(' · ');
+        }
+        function showUploadReason(result) {
+            const hasError = result && result.error;
+            uploadReason.style.display = hasError ? 'block' : 'none';
+            uploadReason.textContent = hasError ? result.error : '';
+            const showWhy = hasError && result.attempts && result.attempts.length > 0;
+            uploadWhyBtn.style.display = showWhy ? 'inline-block' : 'none';
+            if (!showWhy) {
+                uploadWhyDetails.style.display = 'none';
+                uploadWhyBtn.innerHTML = 'Why? <i class="fas fa-chevron-down"></i>';
+            } else {
+                uploadWhyDetails.textContent = uploadAttemptText(result.attempts);
             }
         }
-        async function measureUpload() {
-            try {
-                const testData = new Uint8Array(200 * 1024);
-                crypto.getRandomValues(testData);
-                let mbps = null;
-                for (const url of UPLOAD_ENDPOINTS) {
+
+        async function measureUploadEndpoint(endpoint) {
+            const state = { bytes: 0, running: true, warmupBytes: 0, warmupAt: 0, endpointError: null, timedOut: false };
+            const controller = new AbortController();
+            const safetyTimer = setTimeout(() => {
+                state.timedOut = true;
+                state.running = false;
+                try { controller.abort(); } catch (e) {}
+            }, UPLOAD_TIMEOUT_MS);
+
+            async function uploadStream() {
+                let payloadSize = UPLOAD_PROBE_BYTES;
+                while (state.running) {
+                    const payload = randomBytes(payloadSize);
+                    const t0 = performance.now();
                     try {
-                        mbps = await measureUploadOnce(url, testData);
-                        if (mbps !== null && isFinite(mbps)) break;
+                        const response = await fetch(endpoint.url, {
+                            method: 'POST', body: new Blob([payload]), cache: 'no-store',
+                            mode: 'cors', signal: controller.signal
+                        });
+                        if (!response.ok) {
+                            if (!state.endpointError) state.endpointError = 'http-' + response.status;
+                            return;
+                        }
+                        const dt = (performance.now() - t0) / 1000;
+                        state.bytes += payload.length;
+                        if (dt < 2 && payloadSize < endpoint.maxBytes) payloadSize = Math.min(endpoint.maxBytes, payloadSize * 2);
+                        else if (dt > 6 && payloadSize > UPLOAD_PROBE_BYTES) payloadSize = Math.max(UPLOAD_PROBE_BYTES, Math.floor(payloadSize / 2));
                     } catch (err) {
-                        console.warn('Upload endpoint failed:', url, err);
-                        mbps = null;
+                        if (state.timedOut) {
+                            if (!state.endpointError) state.endpointError = 'timeout';
+                            return;
+                        }
+                        if (!state.running) return; // aborted by the window ending
+                        if (!state.endpointError) state.endpointError = classifyUploadError(err);
+                        return;
                     }
                 }
-                if (mbps === null) return null;
-                return mbps;
-            } catch (error) {
-                console.warn('Upload measurement failed:', error);
-                return null;
             }
+
+            const workers = Array.from({ length: UPLOAD_STREAMS }, () => uploadStream());
+            const liveTimer = setInterval(() => {
+                if (!state.running || !state.warmupAt) return;
+                const elapsed = (performance.now() - state.warmupAt) / 1000;
+                if (elapsed <= 0) return;
+                const currentSpeed = ((state.bytes - state.warmupBytes) / elapsed) * 8 / 1000000;
+                uploadDisplay.innerHTML = `${formatMbps(currentSpeed)} <span class="unit">Mbps</span>`;
+                setGauge(currentSpeed, 'Upload');
+                const nowMs = performance.now();
+                if (nowMs - lastLiveSampleAt > 300) {
+                    lastLiveSampleAt = nowMs;
+                    pushLiveSample(null, currentSpeed);
+                }
+            }, 300);
+            const warmupDone = new Promise((resolve) => setTimeout(() => {
+                state.warmupBytes = state.bytes;
+                state.warmupAt = performance.now();
+                resolve();
+            }, UPLOAD_WARMUP_MS));
+            const windowDone = new Promise((resolve) => setTimeout(() => {
+                state.running = false;
+                resolve();
+            }, UPLOAD_WINDOW_MS));
+
+            await warmupDone;
+            // End the window early if every stream already failed (e.g. an instant
+            // 403): no point waiting out the full 10 s before trying the next server.
+            await Promise.race([windowDone, Promise.allSettled(workers)]);
+            // Slow link: if nothing measurable yet but streams are still in flight,
+            // give them until the per-endpoint timeout to complete a request.
+            let waited = 0;
+            while (state.bytes - state.warmupBytes < UPLOAD_MIN_BYTES && !state.endpointError && waited < UPLOAD_TIMEOUT_MS - UPLOAD_WINDOW_MS) {
+                await new Promise(r => setTimeout(r, 500));
+                waited += 500;
+            }
+            const endTime = performance.now();
+            state.running = false;
+            try { controller.abort(); } catch (e) {}
+            clearTimeout(safetyTimer);
+            clearInterval(liveTimer);
+            await Promise.allSettled(workers);
+
+            const measuredBytes = state.bytes - state.warmupBytes;
+            const elapsed = (endTime - state.warmupAt) / 1000;
+            if (state.endpointError) return { mbps: null, outcome: state.endpointError, bytes: measuredBytes };
+            if (!state.warmupAt || measuredBytes < UPLOAD_MIN_BYTES || elapsed < 0.5) {
+                return { mbps: null, outcome: 'insufficient', bytes: measuredBytes };
+            }
+            return { mbps: (measuredBytes / elapsed) * 8 / 1000000, outcome: 'ok', bytes: measuredBytes };
+        }
+
+        async function measureUpload(onStatus) {
+            const attempts = [];
+            const startedAt = performance.now();
+            for (const endpoint of UPLOAD_ENDPOINTS) {
+                if (performance.now() - startedAt > UPLOAD_OVERALL_CAP_MS) {
+                    attempts.push({ name: endpoint.name, url: endpoint.url, outcome: 'skipped' });
+                    break;
+                }
+                if (onStatus) onStatus('Uploading… trying ' + endpoint.name);
+                const r = await measureUploadEndpoint(endpoint);
+                attempts.push({ name: endpoint.name, url: endpoint.url, outcome: r.outcome });
+                if (r.mbps !== null && isFinite(r.mbps)) return { mbps: r.mbps, error: null, attempts };
+            }
+            return { mbps: null, error: summarizeUploadError(attempts), attempts };
         }
 
         async function measureJitter() {
@@ -2392,6 +2552,7 @@
             uploadDisplay.innerHTML = `— <span class="unit">Mbps</span>`;
             downloadSub.textContent = '—';
             uploadSub.textContent = '—';
+            showUploadReason(null);
             setGauge(null, 'Download');
 
             const countryInfo = getSelectedCountry();
@@ -2407,7 +2568,12 @@
                 if (downloadMbps === null) throw new Error('Download test failed — check your connection and try again.');
 
                 setStatus('uploading', 'fa-arrow-up', '#5f8aff');
-                const uploadMbps = await measureUpload();
+                const uploadResult = await measureUpload((msg) => {
+                    setStatus(msg, 'fa-arrow-up', '#5f8aff');
+                    uploadSub.textContent = msg;
+                });
+                const uploadMbps = uploadResult.mbps;
+                lastUploadResult = uploadResult;
                 if (uploadMbps !== null) {
                     setGauge(uploadMbps, 'Upload');
                     pushLiveSample(downloadMbps, uploadMbps);
@@ -2421,8 +2587,9 @@
 
                 setStatus('done', 'fa-check-circle', '#6fcf97');
                 updateMeter(downloadMbps, uploadMbps, pingMs, jitterMs, lossPercent, serverLabel);
+                showUploadReason(uploadResult);
                 countryDisplay.textContent = serverLabel;
-                addHistory(downloadMbps, uploadMbps, pingMs, jitterMs, lossPercent, serverLabel, selectedCountry || 'auto');
+                addHistory(downloadMbps, uploadMbps, pingMs, jitterMs, lossPercent, serverLabel, selectedCountry || 'auto', uploadResult.error, uploadResult.attempts);
             } catch (error) {
                 console.error('Speed test error:', error);
                 setStatus('error', 'fa-exclamation-triangle', '#eb5757');
@@ -2449,7 +2616,9 @@
                 const downloadMbps = await measureDownload();
                 // A failed live probe is skipped, never shown as a made-up number.
                 if (downloadMbps === null) return;
-                const uploadMbps = await measureUpload();
+                const uploadResult = await measureUpload((msg) => { uploadSub.textContent = msg; });
+                const uploadMbps = uploadResult.mbps;
+                lastUploadResult = uploadResult;
                 const jitterMs = await measureJitter();
 
                 const countryInfo = getSelectedCountry();
@@ -2457,8 +2626,9 @@
                 const selectedCountry = countrySelect.value;
 
                 updateMeter(downloadMbps, uploadMbps, pingMs, jitterMs, lastProbeLoss, serverLabel);
+                showUploadReason(uploadResult);
                 liveHistoryCounter++;
-                addHistory(downloadMbps, uploadMbps, pingMs, jitterMs, lastProbeLoss, serverLabel, selectedCountry);
+                addHistory(downloadMbps, uploadMbps, pingMs, jitterMs, lastProbeLoss, serverLabel, selectedCountry, uploadResult.error, uploadResult.attempts);
 
                 setStatus('live', 'fa-sync fa-spin', '#6fcf97');
                 setTimeout(() => {
@@ -2502,6 +2672,7 @@
                 updateMeter(lastResult.download, lastResult.upload, lastResult.ping, lastResult.jitter, lastResult.loss, lastResult.server);
                 lastTestTime.textContent = lastResult.timestamp;
                 updateResultCard(lastResult);
+                showUploadReason(lastResult.uploadError ? { error: lastResult.uploadError, attempts: lastResult.uploadAttempts || [] } : null);
                 resultTime.textContent = lastResult.timestamp;
                 updateUseCases(lastResult);
                 updateDownloadCalc(lastResult.download);
@@ -2515,6 +2686,11 @@
             countryDisplay.textContent = '🇳🇬 Nigeria';
 
             testButton.addEventListener('click', runSpeedTest);
+            uploadWhyBtn.addEventListener('click', () => {
+                const open = uploadWhyDetails.style.display === 'block';
+                uploadWhyDetails.style.display = open ? 'none' : 'block';
+                uploadWhyBtn.innerHTML = open ? 'Why? <i class="fas fa-chevron-down"></i>' : 'Why? <i class="fas fa-chevron-up"></i>';
+            });
             copyResultBtn.addEventListener('click', copyResultText);
             shareResultBtn.addEventListener('click', shareResult);
             findServerBtn.addEventListener('click', findFastestServer);

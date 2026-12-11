@@ -306,7 +306,12 @@ Export Not Working
 
 📝 Version History
 
-Version 4.1 (Current)
+Version 4.2 (Current)
+
+· Upload fix — the real root cause was found: crypto.getRandomValues() is capped at 65,536 bytes per call, so the old 200 KB payload call threw QuotaExceededError in every browser and upload always read "—" on every device. Payloads are now filled in 64 KB chunks. Upload also has 4 servers to try (httpbin first, then Cloudflare, httpbingo, and a Sharktech Amsterdam server), 2 parallel streams over a ~10 s window with a 25 s timeout per server, and a growing payload when the link is fast — because Cloudflare challenges VPN/datacenter addresses with a 403 and httpbin is unreachable from some routes. When upload still can't be measured, the tile says why in plain words and the Why? link shows what each server did; the same reason appears on the result card and in the shared text
+· No invented numbers — the value is still "—" when the test can't measure, now with the reason attached
+
+Version 4.1
 
 · Download fix — the download test now runs 4 parallel streams of large files (Cloudflare's speed-test endpoint, large jsDelivr files as fallback) over a ~10 s window instead of 3 small files one at a time, so high-latency links are no longer capped around 1–2 Mbps by TCP slow-start; the rate is measured after a 1 s warmup and the test stops early once 50 MB is aggregated
 · Honest numbers — removed the latency-factor division that deflated non-Nigerian results by up to 3.2× and the 0.5 Mbps floor; a test with too little data now shows "—" instead of a made-up number (same for upload, which had the same factor and a 0.3 floor)
