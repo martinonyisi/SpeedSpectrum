@@ -73,6 +73,15 @@
         .home-link a { color:var(--primary); text-decoration:none; font-weight:600; transition:opacity 0.2s; }
         .home-link a:hover { opacity:0.8; }
     </style>
+    <style>
+        /* Floating Buy me a malt button (gold glass pill) */
+        .malt-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(245,197,66,.92),rgba(217,164,32,.88));-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);color:#241a02;font:700 .95rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 18px;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s ease,box-shadow .15s ease}
+        .malt-float:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.55)}
+        .malt-float:active{transform:scale(.97)}
+        .malt-float:focus-visible{outline:3px solid #f5c542;outline-offset:3px}
+        @media (max-width:640px){.malt-float{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:9px 13px;font-size:.85rem}}
+        @media (prefers-reduced-motion:reduce){.malt-float{transition:none}.malt-float:hover,.malt-float:active{transform:none}}
+    </style>
 </head>
 <body>
     <div class="error-container">
@@ -91,5 +100,6 @@
             <a href="https://help.husli.online">Get Help</a>
         </div>
     </div>
+<a class="malt-float" href="https://buymeamalt.com/@martony" target="_blank" rel="noopener noreferrer" aria-label="Buy me a malt, support the developer">🥤 <span>Buy me a malt</span></a>
 </body>
 </html>
