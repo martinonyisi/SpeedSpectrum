@@ -860,6 +860,27 @@
         @media (prefers-reduced-motion:reduce){.malt-float{transition:none}.malt-float:hover,.malt-float:active{transform:none}}
     </style>
 <script defer src="https://analytics.husli.online/tracker.js" data-site="speed"></script>
+
+    <style>
+        /* Mobile header: single row, brand left, existing controls right, theme toggle far right (no nav links on this site) */
+        .header-inner { flex-wrap: nowrap; }
+        .brand { min-width: 0; }
+        .header-actions { flex-wrap: nowrap; flex: none; }
+        .header-actions .btn-glass, .header-actions .btn-icon, .header-actions .theme-toggle { min-height: 44px; min-width: 44px; justify-content: center; }
+        .header-actions :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        @media (max-width: 700px) {
+            .header-inner { padding: 0.55rem 0.8rem; gap: 0.5rem; justify-content: space-between; }
+            .brand { gap: 8px; }
+            .brand img { width: 32px; height: 32px; flex: none; }
+            .wordmark { font-size: 1.02rem; white-space: nowrap; }
+            .version-pill { display: none; }
+            .header-actions { gap: 6px; margin-left: auto; }
+            .header-actions .btn-label, .header-actions .btn-malt span { display: none; }
+            .header-actions .btn-glass { padding: 0; width: 44px; }
+            .header-actions .btn-icon, .header-actions .theme-toggle { padding: 0; width: 44px; }
+        }
+        @media (max-width: 380px) { .wordmark { font-size: 0.92rem; } }
+    </style>
 </head>
 <body>
 
@@ -899,16 +920,16 @@
             <a class="brand" href="/">
                 <img src="Speed.png" alt="SpeedSpectrum logo" width="36" height="36">
                 <span class="wordmark">SpeedSpectrum</span>
-                <span class="version-pill">v4.2.2</span>
+                <span class="version-pill">v4.2.3</span>
             </a>
             <div class="header-actions">
                 <a class="btn-glass btn-malt" href="https://buymeamalt.com/@martony" target="_blank" rel="noopener noreferrer" title="Support SpeedSpectrum">
                     <i class="fas fa-mug-hot"></i><span>Buy me a malt</span>
                 </a>
-                <button class="btn-icon" id="installBtn" style="display:none;" title="Install SpeedSpectrum as an app">
-                    <i class="fas fa-download"></i> Install
+                <button class="btn-icon" id="installBtn" style="display:none;" title="Install SpeedSpectrum as an app" aria-label="Install SpeedSpectrum as an app">
+                    <i class="fas fa-download" aria-hidden="true"></i><span class="btn-label">Install</span>
                 </button>
-                <button class="btn-icon" id="exportBtn" title="Export your test history"><i class="fas fa-file-export"></i> Export</button>
+                <button class="btn-icon" id="exportBtn" title="Export your test history" aria-label="Export your test history"><i class="fas fa-file-export" aria-hidden="true"></i><span class="btn-label">Export</span></button>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
                     <i class="fas fa-moon"></i>
                 </button>
@@ -1200,7 +1221,7 @@
             </div>
             <div class="footer-meta">
                 <span><i class="fas fa-flag"></i> <span id="countryDisplay">🇳🇬 Nigeria</span></span>
-                <span>SpeedSpectrum v4.2.2</span>
+                <span>SpeedSpectrum v4.2.3</span>
                 <span>© 2026 Tech With Martony</span>
             </div>
         </footer>
